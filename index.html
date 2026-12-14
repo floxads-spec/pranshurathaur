@@ -1,508 +1,230 @@
 
-<div id="khelv-landing">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHELV GAME × 1CR BHAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;font-family:Poppins,sans-serif;background:#050507}
+body{overflow-x:hidden}
 
-/* FULL WIDTH FIX */
-html, body {
-  margin:0 !important;
-  padding:0 !important;
-  width:100% !important;
-  min-height:100% !important;
-  background:#050505 !important;
-  overflow-x:hidden !important;
+.spidey-page{
+ position:relative;width:100%;min-height:100vh;min-height:100svh;
+ display:flex;align-items:center;justify-content:center;
+ padding:35px 20px;overflow:hidden;color:#fff;
+ background:
+ radial-gradient(circle at 15% 20%,rgba(226,0,27,.35),transparent 34%),
+ radial-gradient(circle at 85% 75%,rgba(0,99,255,.30),transparent 36%),
+ linear-gradient(135deg,#050507 0%,#10030a 45%,#020916 100%);
 }
 
-#khelv-landing,
-#khelv-landing * {
-  box-sizing:border-box;
+.live-light{
+ position:absolute;width:420px;height:420px;border-radius:50%;
+ filter:blur(80px);opacity:.32;pointer-events:none;
+ animation:moveLight 10s ease-in-out infinite alternate;
+}
+.live-light.red{top:-180px;left:-130px;background:#ff001e}
+.live-light.blue{right:-160px;bottom:-180px;background:#006eff;animation-delay:-4s}
+@keyframes moveLight{
+ from{transform:translate(0,0) scale(1)}
+ to{transform:translate(70px,55px) scale(1.25)}
 }
 
-#khelv-landing {
-  --gold:#f4c542;
-  position:relative;
-  left:50%;
-  width:100vw !important;
-  max-width:100vw !important;
-  min-height:100vh;
-  min-height:100svh;
-  margin-left:-50vw !important;
-  padding:0 !important;
-  overflow:hidden;
-  isolation:isolate;
-  background:#050505;
-  color:#fff;
-  font-family:'Poppins',sans-serif;
+.grid{
+ position:absolute;inset:-50%;width:200%;height:200%;opacity:.15;
+ background-image:
+ linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+ background-size:55px 55px;
+ transform:perspective(500px) rotateX(55deg);
+ animation:moveGrid 12s linear infinite;pointer-events:none;
+}
+@keyframes moveGrid{
+ from{background-position:0 0}
+ to{background-position:0 110px}
 }
 
-/* ANIMATED BACKGROUND */
-
-#khelv-landing .background {
-  position:absolute;
-  inset:0;
-  z-index:-3;
-  background:
-    radial-gradient(ellipse at 50% 40%,#74500d55,transparent 45%),
-    radial-gradient(circle at 5% 85%,#a36b1830,transparent 35%),
-    radial-gradient(circle at 95% 10%,#d5a32925,transparent 35%),
-    #050505;
-  animation:bgMove 12s ease-in-out infinite alternate;
+.particle{
+ position:absolute;width:6px;height:6px;border-radius:50%;
+ background:#fff;box-shadow:0 0 16px #fff;opacity:0;
+ animation:floatParticle 7s linear infinite;
+}
+.particle:nth-child(1){left:12%;bottom:-20px;animation-delay:0s}
+.particle:nth-child(2){left:30%;bottom:-20px;animation-delay:2s}
+.particle:nth-child(3){left:68%;bottom:-20px;animation-delay:4s}
+.particle:nth-child(4){left:88%;bottom:-20px;animation-delay:1s}
+@keyframes floatParticle{
+ 0%{transform:translateY(0) scale(.4);opacity:0}
+ 20%{opacity:.7}
+ 100%{transform:translateY(-110vh) scale(1.3);opacity:0}
 }
 
-@keyframes bgMove {
-  to {filter:brightness(1.35);}
+.content{
+ position:relative;z-index:5;width:100%;max-width:720px;
+ text-align:center;animation:contentEntry .9s ease-out both;
 }
-
-#khelv-landing .grid {
-  position:absolute;
-  inset:0;
-  z-index:-2;
-  opacity:.13;
-  background-image:
-    linear-gradient(#f4c54222 1px,transparent 1px),
-    linear-gradient(90deg,#f4c54222 1px,transparent 1px);
-  background-size:50px 50px;
-  mask-image:linear-gradient(to bottom,transparent,black 20%,black 80%,transparent);
-}
-
-#khelv-landing .glow {
-  position:absolute;
-  width:300px;
-  height:300px;
-  border-radius:50%;
-  filter:blur(100px);
-  pointer-events:none;
-  animation:glowMove 9s ease-in-out infinite alternate;
-}
-
-#khelv-landing .glow1 {
-  background:#d69b24;
-  opacity:.28;
-  top:5%;
-  left:-180px;
-}
-
-#khelv-landing .glow2 {
-  background:#f4c542;
-  opacity:.20;
-  right:-180px;
-  bottom:5%;
-  animation-delay:2s;
-}
-
-@keyframes glowMove {
-  to {transform:translate(90px,70px) scale(1.25);}
-}
-
-#khelv-landing .star {
-  position:absolute;
-  width:3px;
-  height:3px;
-  background:#ffe59a;
-  border-radius:50%;
-  box-shadow:0 0 12px #f4c542;
-  animation:starFloat 6s ease-in-out infinite;
-}
-
-#khelv-landing .star1 {top:15%;left:13%;}
-#khelv-landing .star2 {top:28%;right:12%;animation-delay:1s;}
-#khelv-landing .star3 {top:70%;left:8%;animation-delay:2s;}
-#khelv-landing .star4 {bottom:15%;right:15%;animation-delay:3s;}
-#khelv-landing .star5 {top:85%;left:60%;animation-delay:2s;}
-
-@keyframes starFloat {
-  0%,100% {transform:translateY(0);opacity:.3;}
-  50% {transform:translateY(-25px);opacity:1;}
-}
-
-/* HEADER */
-
-#khelv-landing .header {
-  width:100%;
-  max-width:1100px;
-  margin:auto;
-  padding:20px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #ffffff16;
-}
-
-#khelv-landing .brand {
-  font-family:'Orbitron',sans-serif;
-  font-size:18px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-#khelv-landing .brand span {
-  color:#f4c542;
-}
-
-#khelv-landing .header-tag {
-  font-size:9px;
-  color:#f4d77e;
-  letter-spacing:2px;
-  border:1px solid #f4c54255;
-  border-radius:30px;
-  padding:8px 13px;
-}
-
-/* MAIN SECTION */
-
-#khelv-landing .hero {
-  width:100%;
-  max-width:850px;
-  min-height:calc(100vh - 65px);
-  min-height:calc(100svh - 65px);
-  margin:auto;
-  padding:35px 18px 28px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
+@keyframes contentEntry{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 /* PHOTO LOGO */
-
-#khelv-landing .logo {
-  width:205px;
-  height:205px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-bottom:29px;
+.logo{
+ position:relative;width:138px;height:138px;margin:0 auto 27px;
+ border-radius:50%;padding:4px;
+ background:linear-gradient(145deg,#fff,#f90027,#006eff,#fff);
+ box-shadow:0 0 0 9px rgba(226,0,27,.16),0 0 45px rgba(255,0,38,.65);
+ animation:logoFloat 3s ease-in-out infinite;
+}
+.logo img{
+ display:block;width:100%;height:100%;border-radius:50%;
+ object-fit:cover;object-position:center;
+ border:3px solid #fff;
+}
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+.logo::after{
+ content:"";position:absolute;inset:-13px;
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:50%;animation:logoPulse 2s ease-out infinite;
+ pointer-events:none;
+}
+@keyframes logoPulse{
+ 0%{transform:scale(.9);opacity:.8}
+ 100%{transform:scale(1.18);opacity:0}
 }
 
-#khelv-landing .ring {
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  border:2px solid transparent;
-  border-top-color:#ffe59a;
-  border-right-color:#f4c542;
-  border-bottom-color:#9d6b12;
-  box-shadow:0 0 20px #f4c54265;
-  animation:rotate 5s linear infinite;
+/* LABEL */
+.label{
+ display:inline-flex;align-items:center;gap:8px;
+ margin-bottom:17px;padding:8px 17px;
+ border:1px solid rgba(255,255,255,.22);
+ border-radius:999px;background:rgba(255,255,255,.07);
+ backdrop-filter:blur(8px);font-size:12px;font-weight:600;
+ letter-spacing:1.5px;text-transform:uppercase;
 }
-
-#khelv-landing .ring2 {
-  position:absolute;
-  inset:9px;
-  border:1px dashed #f4c542;
-  border-radius:50%;
-  animation:rotate 12s linear infinite reverse;
+.label-dot{
+ width:8px;height:8px;border-radius:50%;
+ background:#ff1238;box-shadow:0 0 12px #ff1238;
+ animation:blink 1.2s ease-in-out infinite;
 }
-
-#khelv-landing .photo {
-  width:165px;
-  height:165px;
-  padding:4px;
-  border-radius:50%;
-  background:linear-gradient(140deg,#fff0a5,#e0a529,#684408);
-  box-shadow:0 0 30px #f4c54265;
-  position:relative;
-  z-index:2;
-}
-
-#khelv-landing .photo img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 32%;
-  border-radius:50%;
-  border:3px solid #090909;
-  display:block;
-}
-
-#khelv-landing .dot {
-  position:absolute;
-  top:20px;
-  right:22px;
-  height:12px;
-  width:12px;
-  border-radius:50%;
-  background:#fff1a9;
-  box-shadow:0 0 15px #f4c542;
-  z-index:3;
-}
-
-@keyframes rotate {
-  to {transform:rotate(360deg);}
-}
+@keyframes blink{50%{opacity:.35}}
 
 /* HEADING */
-
-#khelv-landing .eyebrow {
-  color:#f4d77e;
-  font-size:10px;
-  letter-spacing:3px;
-  font-weight:700;
-  margin-bottom:16px;
+h1{
+ margin:0;font-size:clamp(38px,8vw,75px);
+ line-height:1.08;font-weight:900;letter-spacing:-2px;
+ text-transform:uppercase;text-shadow:0 7px 30px rgba(0,0,0,.55);
 }
-
-#khelv-landing h1 {
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(30px,7vw,58px);
-  line-height:1.3;
-  font-weight:900;
-  letter-spacing:1px;
-  margin:0;
-  color:#fff;
-}
-
-#khelv-landing h1 span {
-  display:block;
-  color:#f4c542;
-  text-shadow:0 0 25px #f4c54255;
-}
-
-#khelv-landing .line {
-  height:3px;
-  width:90px;
-  background:linear-gradient(90deg,transparent,#f4c542,transparent);
-  margin:21px auto;
-  box-shadow:0 0 12px #f4c542;
-}
-
-#khelv-landing .description {
-  color:#b6b6b6;
-  font-size:13px;
-  line-height:1.9;
-  max-width:410px;
-  margin:0 auto 26px;
+h1 span{
+ display:block;color:transparent;
+ background:linear-gradient(90deg,#ff163c,#fff 48%,#1681ff);
+ background-clip:text;-webkit-background-clip:text;
 }
 
 /* TELEGRAM BUTTON */
-
-#khelv-landing .cta {
-  width:100%;
-  max-width:350px;
-  min-height:61px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  text-decoration:none;
-  color:#151006;
-  font-size:14px;
-  font-weight:800;
-  letter-spacing:1px;
-  border-radius:11px;
-  background:linear-gradient(110deg,#d69b24,#ffe69a,#d69b24);
-  background-size:200% auto;
-  box-shadow:0 0 25px #f4c54245;
-  transition:.3s;
-  animation:shine 5s linear infinite, pulse 3s infinite;
+.telegram-btn{
+ position:relative;display:inline-flex;align-items:center;
+ justify-content:center;gap:11px;min-width:250px;
+ margin-top:30px;padding:17px 29px;
+ border:1px solid rgba(255,255,255,.7);
+ border-radius:999px;color:#fff;
+ background:linear-gradient(90deg,#e80024,#bf001d);
+ text-decoration:none;text-transform:uppercase;
+ font-size:14px;font-weight:700;letter-spacing:.7px;
+ box-shadow:0 12px 35px rgba(224,0,33,.38),
+ inset 0 1px 0 rgba(255,255,255,.3);
+ overflow:hidden;transition:transform .3s,box-shadow .3s;
 }
-
-#khelv-landing .cta:hover {
-  transform:translateY(-4px);
+.telegram-btn::before{
+ content:"";position:absolute;top:0;left:-120%;
+ width:60%;height:100%;transform:skewX(-25deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+ animation:buttonShine 3s ease-in-out infinite;
 }
-
-#khelv-landing .cta svg {
-  width:24px;
-  height:24px;
-  fill:#171006;
+@keyframes buttonShine{
+ 0%,35%{left:-120%}
+ 70%,100%{left:150%}
 }
-
-@keyframes shine {
-  to {background-position:200% center;}
+.telegram-btn:hover{
+ transform:translateY(-4px) scale(1.03);
+ box-shadow:0 18px 45px rgba(224,0,33,.55),0 0 25px rgba(255,255,255,.15);
 }
-
-@keyframes pulse {
-  50% {box-shadow:0 0 35px #f4c54285;}
-}
-
-#khelv-landing .caption {
-  font-size:10px;
-  color:#888;
-  margin-top:12px;
-}
-
-/* AGE NOTICE */
-
-#khelv-landing .age {
-  margin-top:30px;
-  padding:11px 21px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  border:1px solid #f4c54265;
-  background:#f4c5420c;
-  border-radius:8px;
-}
-
-#khelv-landing .age strong {
-  font-family:'Orbitron',sans-serif;
-  font-size:23px;
-  color:#f4c542;
-}
-
-#khelv-landing .age span {
-  font-size:10px;
-  line-height:1.6;
-  font-weight:700;
-  letter-spacing:1px;
-  color:#ddd;
-  text-align:left;
-}
-
-#khelv-landing .disclaimer {
-  color:#777;
-  font-size:9px;
-  line-height:1.8;
-  max-width:390px;
-  margin:13px auto 0;
-}
+.telegram-btn:active{transform:scale(.97)}
+.telegram-btn svg{position:relative;z-index:2;width:22px;height:22px}
+.telegram-btn span{position:relative;z-index:2}
 
 /* FOOTER */
-
-#khelv-landing .footer {
-  width:100%;
-  text-align:center;
-  padding:18px 12px;
-  border-top:1px solid #ffffff18;
-  color:#999;
-  font-size:10px;
-  letter-spacing:2px;
+.brand{
+ margin-top:55px;color:rgba(255,255,255,.5);
+ font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
 }
+.brand strong{color:#fff;font-weight:700}
 
-#khelv-landing .footer strong {
-  color:#f4c542;
+@media(max-width:600px){
+ .spidey-page{min-height:100svh;padding:28px 16px}
+ .logo{width:112px;height:112px;margin-bottom:23px}
+ .label{margin-bottom:15px;padding:7px 13px;font-size:10px;letter-spacing:1.1px}
+ h1{font-size:clamp(34px,11vw,58px);line-height:1.08;letter-spacing:-1.5px}
+ .telegram-btn{width:100%;max-width:320px;min-width:0;padding:16px 22px;font-size:13px}
+ .brand{margin-top:43px}
+ .grid{background-size:42px 42px}
 }
-
-/* MOBILE FULL WIDTH */
-
-@media(max-width:600px) {
-  #khelv-landing .header {
-    padding:16px 14px;
-  }
-
-  #khelv-landing .brand {
-    font-size:15px;
-  }
-
-  #khelv-landing .header-tag {
-    font-size:8px;
-    padding:7px 9px;
-    letter-spacing:1px;
-  }
-
-  #khelv-landing .hero {
-    padding:35px 16px 27px;
-    min-height:calc(100svh - 55px);
-  }
-
-  #khelv-landing .logo {
-    width:180px;
-    height:180px;
-    margin-bottom:26px;
-  }
-
-  #khelv-landing .photo {
-    width:145px;
-    height:145px;
-  }
-
-  #khelv-landing h1 {
-    font-size:clamp(29px,8vw,42px);
-  }
-
-  #khelv-landing .description {
-    font-size:12px;
-  }
-
-  #khelv-landing .cta {
-    min-height:57px;
-    font-size:12px;
-  }
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important}
 }
 </style>
+</head>
 
-<!-- BACKGROUND -->
-<div class="background"></div>
-<div class="grid"></div>
-<div class="glow glow1"></div>
-<div class="glow glow2"></div>
+<body>
+<main class="spidey-page">
 
-<div class="star star1"></div>
-<div class="star star2"></div>
-<div class="star star3"></div>
-<div class="star star4"></div>
-<div class="star star5"></div>
+ <div class="live-light red"></div>
+ <div class="live-light blue"></div>
+ <div class="grid"></div>
 
-<!-- HEADER -->
-<div class="header">
-  <div class="brand">KHELV <span>GAME</span></div>
-  <div class="header-tag">18+ ADULTS ONLY</div>
-</div>
+ <span class="particle"></span>
+ <span class="particle"></span>
+ <span class="particle"></span>
+ <span class="particle"></span>
 
-<!-- MAIN CONTENT -->
-<main class="hero">
+ <div class="content">
 
-  <!-- YOUR UPLOADED PHOTO -->
   <div class="logo">
-    <div class="ring"></div>
-    <div class="ring2"></div>
-    <div class="dot"></div>
-
-    <div class="photo">
-      <img
-        src="data:image/webp;base64,BASE64_PHOTO"
-        alt="KHELV GAME">
-    </div>
+   <img src="PASTE-YOUR-WORDPRESS-IMAGE-URL-HERE" alt="KHELV GAME logo">
   </div>
 
-  <div class="eyebrow">WELCOME TO THE COMMUNITY</div>
+  <div class="label">
+   <span class="label-dot"></span>
+   Official Community
+  </div>
 
   <h1>
-    KHELV GAME
-    <span>X 1CR BHAI</span>
+   KHELV GAME
+   <span>× 1CR BHAI</span>
   </h1>
 
-  <div class="line"></div>
-
-  <p class="description">
-    Visit the Khelv Game Telegram community
-    for channel information and updates.
-  </p>
-
-  <a class="cta"
+  <a class="telegram-btn"
      href="https://t.me/+xT04gXc0NisyMDM1"
      target="_blank"
      rel="noopener noreferrer">
-
-    <svg viewBox="0 0 24 24">
-      <path d="M21.9 3.2 18.6 20c-.25 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.27.27-.5.5-1 .5l.35-5.1 9.3-8.4c.4-.35-.1-.55-.6-.2L6 13.5l-4.9-1.55c-1.05-.33-1.07-1.05.22-1.55L20.5 2.8c.9-.33 1.7.2 1.4.4Z"/>
-    </svg>
-
-    VIEW TELEGRAM COMMUNITY
+   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M21.8 2.2c-.3-.2-.7-.3-1.1-.1L2.1 9.3c-.7.3-.8 1.2-.1 1.6l4.7 2.3 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.5-.6l3.1-16.4c.1-.4 0-.8-.3-1ZM9.3 13.5l8.4-7.4-6.5 8.3-.5 2.5-1.4-3.4Z"/>
+   </svg>
+   <span>Join Telegram Channel</span>
   </a>
 
-  <div class="caption">
-    Opens Telegram • External community
+  <div class="brand">
+   Managed by <strong>FLOX ADS</strong>
   </div>
 
-  <div class="age">
-    <strong>18+</strong>
-    <span>STRICT AGE RESTRICTION<br>ADULTS ONLY</span>
-  </div>
-
-  <p class="disclaimer">
-    Adult-only information. Any real-money gaming activity
-    is subject to applicable laws and eligibility restrictions.
-    Financial risk may be involved. Please act responsibly.
-  </p>
-
+ </div>
 </main>
-
-<!-- FOOTER -->
-<footer class="footer">
-  MANAGED BY <strong>FLOX ADS</strong>
-</footer>
-
-</div>
+</body>
+</html>
